@@ -1,0 +1,3 @@
+D:\University\Lập trình web\Lab06_LTW\wwwroot\products\bfd_phuc_vu_khach.png
+D:\University\Lập trình web\Lab06_LTW\wwwroot\products\chart_updated.png
+D:\University\Lập trình web\Lab06_LTW\wwwroot\products\phuc_vu_khach_bfd (1).drawio

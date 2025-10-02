@@ -1,0 +1,63 @@
+﻿@model List<Lab06_LTW.Models.Product>
+
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+}
+
+<h2 class="text-center text-primary mb-4">Quản lý sản phẩm</h2>
+
+<div class="mb-3 text-end">
+    <a asp-action="Create" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i> Tạo sản phẩm mới
+    </a>
+</div>
+
+<table class="table table-hover text-center align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Hình ảnh</th>
+            <th>Tên sản phẩm</th>
+            <th>Danh mục</th>
+            <th>Giá</th>
+            <th>Giá KM</th>
+            <th>Mô tả</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <img src="~/products/@item.Image" alt="@item.Name" width="80" class="img-thumbnail" />
+                </td>
+                <td class="fw-bold">@item.Name</td>
+                <td>
+                    <span class="badge bg-info text-dark">@item.Category?.Name</span>
+                </td>
+                <td class="text-success fw-bold">
+                    @String.Format("{0:N0} ₫", item.Price)
+                </td>
+                <td class="text-danger fw-bold">
+                    @String.Format("{0:N0} ₫", item.SalePrice)
+                    <br />
+                    <small class="text-muted">
+                        Giảm @((100 - (item.SalePrice * 100 / item.Price)).ToString("0"))%
+                    </small>
+                </td>
+                <td>@item.Description</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm me-1">
+                        <i class="bi bi-eye"></i>Chi tiết
+                    </a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm me-1">
+                        <i class="bi bi-pencil-square"></i>Sửa
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">
+                        <i class="bi bi-trash"></i>Xóa
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

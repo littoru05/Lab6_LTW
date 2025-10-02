@@ -1,0 +1,23 @@
+﻿@model Lab06_LTW.Models.Product
+@{
+    ViewData["Title"] = "Xóa sản phẩm";
+}
+
+<h2 class="text-danger mb-3">Xóa sản phẩm</h2>
+<h5>Bạn có chắc chắn muốn xóa sản phẩm này?</h5>
+
+<div class="card p-3 mb-3 shadow-sm">
+    <p><strong>Tên:</strong> @Model.Name</p>
+    <p><strong>Giá:</strong> @String.Format("{0:N0} ₫", @Model.Price)</p>
+    <p><img src="~/products/@Model.Image" width="150" class="img-thumbnail" /></p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger me-2">
+        <i class="bi bi-trash"></i> Xóa
+    </button>
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Hủy
+    </a>
+</form>
